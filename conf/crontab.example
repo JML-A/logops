@@ -1,0 +1,4 @@
+# Generated with ./schedule.sh --print. Paths below are illustrative.
+# Daily at 00:05 in the HOST timezone; checks every five minutes.
+5 0 * * * /bin/bash /absolute/path/logops/schedule.sh --run-report >> /absolute/path/logops/.state/cron.log 2>&1
+*/5 * * * * /bin/bash /absolute/path/logops/check.sh >> /absolute/path/logops/.state/cron.log 2>&1

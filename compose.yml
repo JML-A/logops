@@ -1,0 +1,40 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:?run init.sh}
+        HTTP_PORT: ${HTTP_PORT:?run init.sh}
+    image: ${LOGOPS_IMAGE:-${WEB_IMAGE}}
+    user: nginx
+    environment:
+      HTTP_PORT: ${HTTP_PORT}
+    ports:
+      - "${BIND_ADDRESS}:${WEB_PORT}:${HTTP_PORT}"
+    volumes:
+      - ./data/logs:/data/logs:ro
+      - ./out:/srv/report:ro
+      - ${CONF_DIR:-./conf}:/etc/logops:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$${HTTP_PORT}/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [logops-net]
+networks:
+  logops-net:
+    driver: bridge

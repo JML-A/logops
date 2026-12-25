@@ -1,0 +1,25 @@
+PASS 01 五个入口 --help
+PASS 02 缺参退出 2
+PASS 03 非法 top 退出 2
+PASS 04 缺失文件退出 1
+[2026-12-16 18:07:50+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/report with spaces/report.md、summary.csv、index.html；原始日志未改动
+PASS 05 固定样本总数 12 / IP 5 / 5xx 3
+PASS 06 TOP N 与并列排序
+PASS 07 状态码及跨日期小时趋势（补零）
+PASS 08 完整 5xx 明细
+[2026-12-16 18:07:54+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/empty/report.md、summary.csv、index.html；原始日志未改动
+PASS 09 空日志输出零指标
+PASS 10 坏行明确失败且旧报表不变
+[2026-12-16 18:07:59+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/gz/report.md、summary.csv、index.html；原始日志未改动
+PASS 11 gzip 输入与普通日志一致
+[2026-12-16 18:08:02+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/no-newline/report.md、summary.csv、index.html；原始日志未改动
+PASS 12 无结尾换行的最后一条记录仍计数
+PASS 13 压缩输入损坏时不发布报告
+PASS 14 混合时区明确拒绝，避免合并错误
+[2026-12-16 18:08:10+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/html/report.md、summary.csv、index.html；原始日志未改动
+PASS 15 恶意 URL 转义，页面不执行日志内容
+PASS 16 并发锁拒绝第二个写入者
+已生成 100000 行教学样例: /tmp/tmp.4Ji6zeixjK/sample.log
+[2026-12-16 18:08:17+0800] 分析完成: /tmp/tmp.4Ji6zeixjK/large/report.md、summary.csv、index.html；原始日志未改动
+PASS 17 十万行样本总数、1000 IP 与 5000 个 5xx
+RESULT: 17 checks passed

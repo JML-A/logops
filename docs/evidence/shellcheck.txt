@@ -1,0 +1,3 @@
+ShellCheck v0.12.0
+Checked shell files: 11
+Exit code: 0

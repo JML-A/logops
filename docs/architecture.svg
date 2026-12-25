@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#435c78"/></marker></defs>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#17233a">
+<text x="30" y="35" font-size="23" font-weight="bold">LogOps 组件与数据流</text>
+<rect x="25" y="60" width="950" height="330" rx="10" fill="#f4f7fa" stroke="#bdcbd9"/>
+<text x="45" y="90" font-size="17">Ubuntu 主机</text>
+<g fill="white" stroke="#647e99"><rect x="55" y="125" width="185" height="90" rx="6"/><rect x="295" y="125" width="180" height="90" rx="6"/><rect x="530" y="125" width="190" height="90" rx="6"/><rect x="775" y="125" width="170" height="90" rx="6"/><rect x="295" y="280" width="180" height="65" rx="6"/><rect x="530" y="280" width="190" height="65" rx="6"/></g>
+<g font-size="17" text-anchor="middle"><text x="147" y="160">原始访问日志</text><text x="147" y="188">data/logs</text><text x="385" y="160">analyze.sh</text><text x="385" y="188">Bash 与 awk</text><text x="625" y="155">out 报告</text><text x="625" y="183">MD · CSV · HTML</text><text x="860" y="160">Nginx 容器</text><text x="860" y="188">非 root · 单端口</text><text x="385" y="320">cron 定时触发</text><text x="625" y="308">check.sh</text><text x="625" y="331">异常 → alert.log</text></g>
+<g stroke="#435c78" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M240 170H285"/><path d="M475 170H520"/><path d="M720 170H765"/><path d="M385 280V225"/><path d="M475 312H520"/><path d="M860 215V250H625V270"/></g>
+<g font-size="13"><text x="720" y="150">只读挂载</text><text x="680" y="245">容器与 HTTP 健康状态</text><text x="50" y="370">deploy.sh 协调构建、启动、健康等待、报告与回滚；init.sh 准备依赖、目录及配置。</text></g>
+</g></svg>

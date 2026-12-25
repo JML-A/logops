@@ -1,0 +1,19 @@
+[2026-12-16 18:08:02+0800] .env 已生成
+已生成 100000 行教学样例: /tmp/tmp.wbEwbtIRXA/project with 'quotes'/data/logs/access.log
+[2026-12-16 18:08:04+0800] 初始化完成；样例数据仅用于教学，替换日志后请重新分析
+PASS simulation 1: 初始化两次不覆盖配置与日志（Docker 命令模拟）
+[2026-12-16 18:08:08+0800] 定时任务已更新: --install（仅替换本项目标记区块）；请确保 cron 服务正在运行
+[2026-12-16 18:08:10+0800] 定时任务已更新: --install（仅替换本项目标记区块）；请确保 cron 服务正在运行
+PASS simulation 2: cron 重复安装不重复，保留用户任务及带引号路径
+PASS simulation 3: Docker 不可用时明确退出 1
+PASS simulation 4: 首次部署失败清理新容器，不生成成功快照
+PASS simulation 5: 成功部署保存配置快照与报告（外部服务模拟）
+PASS simulation 6: 构建失败不替换已运行服务
+PASS simulation 7: 新服务启动失败恢复上次成功快照
+PASS simulation 8: 部署后分析失败恢复服务并保留原报告
+[2026-12-16 18:08:50+0800] 巡检正常: 磁盘 80%，内存 90.00%
+PASS simulation 9: 磁盘恰好 80%、内存恰好 90% 不告警
+PASS simulation 10: 阈值超限及停止容器均 exit 1 并留告警
+[2026-12-16 18:08:56+0800] 定时任务已更新: --remove（仅替换本项目标记区块）；请确保 cron 服务正在运行
+PASS simulation 11: 卸载仅移除本项目定时任务
+RESULT: 11 simulated control checks passed; live Docker still required
