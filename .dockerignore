@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!container/
+!container/start.sh
+!conf/
+!conf/nginx.conf.template
