@@ -1,0 +1,9 @@
+.env
+out/
+.state/
+data/logs/*
+!data/logs/.gitkeep
+conf/crontab.generated
+*.tar
+*.tar.gz
+*.zip
