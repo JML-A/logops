@@ -144,7 +144,5 @@ docker compose config --quiet
 
 | 姓名 | 学号 | 角色 | 负责模块 |
 |---|---|---|---|
-| 待填写 | 待填写 | 组长与集成 | 总体设计、进度、deploy |
-| 待填写 | 待填写 | 脚本开发 | init、analyze、参数与错误处理 |
-| 待填写 | 待填写 | 容器与运维 | Dockerfile、Compose、check、cron |
-| 待填写 | 待填写 | 测试与文档 | 验收、报告、演示、互评 |
+| 逯佳明 | 202421130028 | 组长 / 脚本开发 / 数据与巡检 | 架构与进度、init.sh、analyze.sh、check.sh、crontab 与现场演示（M3、M4、M5） |
+|  钱震  | 202421130241 | 容器与运维 / 测试与文档 | Dockerfile、compose.yml、deploy.sh、验收测试、README 与报告、告警（M1、M2、M5） |
