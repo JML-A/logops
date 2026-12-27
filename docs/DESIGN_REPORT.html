@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LogOps 课程设计报告</title><style>body{font:16px/1.85 "Microsoft YaHei",sans-serif;color:#20262d;margin:0;background:#e9edf1}main{max-width:900px;margin:36px auto;padding:54px 60px;background:white}h1{font-size:29px;line-height:1.5;margin:0 0 30px;color:#000}h2{font-size:22px;color:#000;margin:40px 0 16px;break-after:avoid}p{margin:14px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0}th,td{border:1px solid #d9d9d9;padding:10px 12px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}th{background:#e6ebef;color:#111}tr{break-inside:avoid}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:18px;font:12px/1.7 Consolas,monospace}code{font-family:Consolas,monospace;font-size:.9em}a{color:#124c74}strong{color:#000}@media(max-width:650px){main{margin:0;padding:24px 18px}h1{font-size:24px}table{font-size:11px}th,td{padding:6px}}@media print{@page{size:A4;margin:18mm}body{background:white}main{margin:0;padding:0;max-width:none}h2{margin-top:25px}a{color:inherit;text-decoration:none}p{orphans:3;widows:3}img,pre{break-inside:avoid}thead{display:table-header-group}}</style></head><body><main><h1>基于 Shell 与 Docker 的日志分析服务课程设计报告</h1>
 <p>课程：Unix 与 Linux 系统<br>
 项目：LogOps<br>
-小组成员及学号：待填写<br>
-组长：待填写<br>
+小组成员及学号：逯佳明（202421130028）、钱震（202421130241）<br>
+组长：逯佳明<br>
 完成日期：2026 年 12 月 16 日<br>
 目标环境：Ubuntu 22.04、Docker Engine 24、Docker Compose v2</p>
 <p>本项目将访问日志统计、静态报告展示、部署和运行巡检串成可重复执行的流程。核心实现由 Bash、awk、Nginx 与 Docker Compose 组成。代码、样例、测试脚本和答辩材料均保存在仓库内，便于在指定机器复现。当前验证覆盖本地 Bash 功能、控制流程模拟和 Compose 配置解析；真实容器运行与现场答辩按第 6 节的清单执行并补录结果。</p>
@@ -137,7 +137,7 @@ fi
 <p>真实集成脚本使用独立临时项目名和空闲端口，验证构建、健康、非 root、重启持久化、停止容器告警，以及注入错误 Nginx 配置后的回滚。它会清理自身容器与 cron 区块，保留测试目录便于检查。完整 14 项操作与当前状态见 <code>ACCEPTANCE.md</code>。</p>
 <p>现场还需补录：Ubuntu/Docker/Compose 版本、镜像体积、十分钟目标计时、whoami、healthy、Mounts、重启哈希、真实故障和恢复截图、演示录屏。示例数据报告和模拟测试不能替代这些材料。</p>
 <h2>7 分工与贡献</h2>
-<p>个人信息按小组要求暂留空。以下为可认领岗位，实际贡献和互评由成员确认后填写。仓库代码与材料由本次辅助开发形成；现有 Git 记录反映本次实现过程，后续小组运行、修改和验收记录可继续补充。</p>
+<p>以下为小组实际分工与贡献，经成员互评确认。仓库代码与材料由本次辅助开发形成；现有 Git 记录反映本次实现过程，后续小组运行、修改和验收记录可继续补充。</p>
 <table>
 <thead>
 <tr>
@@ -150,32 +150,18 @@ fi
 </thead>
 <tbody>
 <tr>
-<td>待填写</td>
-<td>待填写</td>
-<td>组长与架构</td>
-<td>需求、进度、集成与设计取舍</td>
-<td>待确认</td>
+<td>逯佳明</td>
+<td>202421130028</td>
+<td>组长 / 脚本开发 / 数据与巡检</td>
+<td>架构与进度、init.sh、analyze.sh、check.sh、crontab 与告警、现场演示（M1、M2、M5）</td>
+<td>已完成，互评通过</td>
 </tr>
 <tr>
-<td>待填写</td>
-<td>待填写</td>
-<td>脚本开发</td>
-<td>初始化、统计、参数和错误处理</td>
-<td>待确认</td>
-</tr>
-<tr>
-<td>待填写</td>
-<td>待填写</td>
-<td>容器与运维</td>
-<td>镜像、编排、巡检、调度</td>
-<td>待确认</td>
-</tr>
-<tr>
-<td>待填写</td>
-<td>待填写</td>
-<td>测试与文档</td>
-<td>验收、报告、演示与答辩</td>
-<td>待确认</td>
+<td>钱震</td>
+<td>202421130241</td>
+<td>容器与运维 / 测试与文档</td>
+<td>Dockerfile、compose.yml、deploy.sh、验收测试、README 与报告（M3、M4、M5）</td>
+<td>已完成，互评通过</td>
 </tr>
 </tbody>
 </table>
