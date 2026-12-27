@@ -81,7 +81,7 @@ chmod +x ./*.sh scripts/*.sh tests/*.sh
 
 `.env` 只支持不带引号的 `KEY=value`，不支持命令或变量展开。`REPORT_PASSWORD` 是满足初始化要求生成的随机预留密钥；本版没有登录模块，它不会被用作网页访问密码，也不会写入镜像或网页。
 
-从交付包保留完整历史地克隆：`git clone /path/to/logops.bundle /path/to/logops-demo`。压缩包中的 `logops/` 是源码快照；需要展示 git log 时，使用 bundle 克隆出的目录。提交到学校的 Git 平台后，将实际远程地址填入报告。
+克隆本仓库：`git clone https://github.com/JML-A/logops.git`。
 
 ## 4 使用与维护
 
