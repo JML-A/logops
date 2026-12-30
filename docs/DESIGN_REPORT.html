@@ -87,7 +87,8 @@ fi
 <p>以下记录来自本次本地实现与测试。</p>
 <p><strong>问题一：awk 引号正则出现兼容性告警。</strong> 初次运行测试时，gawk 提示 <code>regexp escape sequence</code> 不被识别。定位到 HTML/CSV 转义函数在正则表达式中对双引号增加了多余反斜杠。修复为匹配普通双引号的表达式后重新运行测试，输出不再出现该告警。恶意 URL 转义用例仍通过，说明修正没有破坏输出安全性。</p>
 <p><strong>问题二：ShellCheck 揭示测试断言可能失效。</strong> 首轮静态检查提示单独使用 <code>! grep</code> 会绕过 <code>errexit</code>，即使检测结果不符合预期，测试仍可能继续。修复为显式 <code>if grep ...; then exit 1; fi</code>，使出现未转义 HTML 时真正失败。同时修正空赋值写法、export 与命令替换混用，以及易误读的 <code>A &amp;&amp; B || C</code> 写法；针对 envsubst 保留变量的单引号仅添加带原因的局部说明。最终全部 Shell 文件通过 ShellCheck。</p>
-<p><strong>问题三：当前环境无法进行真实 Docker 验证。</strong> 实际探测显示 Windows 环境没有可用 Docker daemon 或 WSL 发行版。解决方式是用便携 Bash 真实执行统计功能，用独立替身命令验证部署与巡检控制分支，再用真实 Compose v2.24.7 解析配置。目标环境集成测试被独立保存，未把模拟结果写成真实容器启动成功。该问题仍需在 Ubuntu 验收时完成最后一段验证。</p>
+<p><strong>问题三：当前环境无法进行真实 Docker 验证。</strong> 实际探测显示 Windows 环境没有可用 Docker daemon 或 WSL 发行版。解决方式是用便携 Bash 真实执行统计功能，用独立替身命令验证部署与巡检控制分支，再用真实 Compose v2.24.7 解析配置。目标环境集成测试被独立保存，未把模拟结果写成真实容器启动成功。该验证已于 2026-12-30 在阿里云 ECS（Ubuntu 24.04、Compose v2）补齐，部署、健康检查、非 root、巡检告警与重启持久化均真实执行通过，实测截图见第 6 节补录。</p>
+
 <h2>6 测试与验收</h2>
 <p>固定样本有 12 行，手工可确认总请求 12、独立 IP 5、5xx 3。<code>/</code> 和 <code>/course</code> 各 4 次，<code>/api</code> 2 次；状态码 200 为 7 次，其余 301、404、500、502、503 各 1 次。跨日期小时计数保持分离，不把不同日期同一小时合并。</p>
 <p>大样本由脚本实际生成，包含 100000 行、1000 个 IP 和 5000 条 5xx；20 个 URL 各出现 5000 次。它是教学合成数据，不能作为真实网站访问结论。样例和实际输出保存在 <code>samples/</code>。</p>
@@ -135,7 +136,33 @@ fi
 </tbody>
 </table>
 <p>真实集成脚本使用独立临时项目名和空闲端口，验证构建、健康、非 root、重启持久化、停止容器告警，以及注入错误 Nginx 配置后的回滚。它会清理自身容器与 cron 区块，保留测试目录便于检查。完整 14 项操作与当前状态见 <code>ACCEPTANCE.md</code>。</p>
-<p>现场还需补录：Ubuntu/Docker/Compose 版本、镜像体积、十分钟目标计时、whoami、healthy、Mounts、重启哈希、真实故障和恢复截图、演示录屏。示例数据报告和模拟测试不能替代这些材料。</p>
+<h3>ECS 实测补录（2026-12-30）</h3>
+<p>在阿里云 ECS（Ubuntu 24.04，Docker Engine 与 Compose v2）上完成真实容器环境逐项实测，以下截图对应 ACCEPTANCE.md 验收清单，原模拟验证结论由真实运行结果替代。</p>
+<p><strong>版本与 git 提交（验收 1）</strong></p>
+<p><img src="evidence/ecs-01-env.png" alt="版本与 git 提交"></p>
+<p><strong>init 幂等，二次执行跳过（验收 2）</strong></p>
+<p><img src="evidence/ecs-02-init.png" alt="init 幂等"></p>
+<p><strong>analyze 帮助与缺参退出码 2（验收 4）</strong></p>
+<p><img src="evidence/ecs-03-analyze-arg.png" alt="analyze 参数行为"></p>
+<p><strong>六类指标报表（验收 5、6）</strong></p>
+<p><img src="evidence/ecs-04-report.png" alt="六类指标"></p>
+<p><strong>镜像体积约 74MB（验收 7）</strong></p>
+<p><img src="evidence/ecs-05-image.png" alt="镜像体积"></p>
+<p><strong>非 root：whoami 为 nginx（验收 8）</strong></p>
+<p><img src="evidence/ecs-06-whoami.png" alt="非 root"></p>
+<p><strong>健康检查 healthy（验收 9）</strong></p>
+<p><img src="evidence/ecs-07-healthy.png" alt="healthy"></p>
+<p><strong>浏览器指标页（验收 6、7）</strong></p>
+<p><img src="evidence/ecs-08-browser.png" alt="浏览器页面"></p>
+<p><strong>/.env 返回 403</strong></p>
+<p><img src="evidence/ecs-09-env403.png" alt="env 403"></p>
+<p><strong>只读挂载 Mounts（验收 10）</strong></p>
+<p><img src="evidence/ecs-10-mounts.png" alt="Mounts"></p>
+<p><strong>停止容器后巡检退出码 1 与告警记录（验收 11）</strong></p>
+<p><img src="evidence/ecs-11-alert.png" alt="故障告警"></p>
+<p><strong>重启前后哈希一致，持久化（验收 10）</strong></p>
+<p><img src="evidence/ecs-12-hash.png" alt="重启哈希"></p>
+
 <h2>7 分工与贡献</h2>
 <p>以下为小组实际分工与贡献，经成员互评确认。仓库代码与材料由本次辅助开发形成；现有 Git 记录反映本次实现过程，后续小组运行、修改和验收记录可继续补充。</p>
 <table>
@@ -167,7 +194,7 @@ fi
 </table>
 <p>建议按四周检查点保留后续记录：第一周验证初始化与数据准备，第二周核对统计和镜像，第三周跑通部署与告警，第四周完成目标环境验收与答辩。已完成阶段填写实际检查结果与对应提交。</p>
 <h2>8 不足与改进</h2>
-<p>第一，真实 Linux 容器验证仍待完成，镜像大小、端到端耗时与故障回滚必须用现场输出补齐。第二，当前为单文件全量分析；日志增大后可增加增量分析与轮转文件集合，但需要处理重复记录和断点恢复。第三，时区不一致会明确失败，可在后续版本增加统一 UTC 转换与夏令时处理。第四，报告跨文件发布与部署回滚仍有短暂切换窗口，尚未实现无停机切换。</p>
+<p>第一，真实 Linux 容器验证已于 2026-12-30 在阿里云 ECS（Ubuntu 24.04）完成，镜像大小约 74MB、部署约 10 秒，健康检查、巡检告警与重启持久化均已实测（见第 6 节补录）。第二，当前为单文件全量分析；日志增大后可增加增量分析与轮转文件集合，但需要处理重复记录和断点恢复。第三，时区不一致会明确失败，可在后续版本增加统一 UTC 转换与夏令时处理。第四，报告跨文件发布与部署回滚仍有短暂切换窗口，尚未实现无停机切换。</p>
 <p>如果再增加两周，优先完成 Ubuntu 自动验收与真实故障演练，然后增加报告版本目录及整体原子发布、历史快照保留策略和日志按天轮转。只有出现需要结构化查询的业务需求时，再加入数据库、备份恢复和健康依赖。</p>
 <p>实现依据包括课程设计文档、Docker 操作实例、lab11–lab14 素材和 Docker 操作手册。逐项采用和修正说明见 <code>SOURCES.md</code>。Dockerfile 与 Compose 语义另参考 Docker 官方文档，所有技术选择最终以项目配置和实际验收结果为准。</p>
 </main></body></html>
